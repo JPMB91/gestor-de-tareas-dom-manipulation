@@ -39,12 +39,15 @@ function crearElementoTarea(tarea) {
   const div = document.createElement("div");
   div.className = `tarea ${tarea.completada ? "completed" : ""}`;
   div.dataset.id = tarea.id;
+  div.draggable = true;
   div.innerHTML = `
   <input type="checkbox" class="checkbox" ${tarea.completada ? "checked" : ""}>
   
-  <div class="contenido-tarea">
+  <div class="contenido-tarea drag-item">
     <span class="texto-tarea">${tarea.texto}</span>
-    ${tarea.categoria ? `<span class="categoria">${tarea.categoria}</span>` : ""}
+    ${
+      tarea.categoria ? `<span class="categoria">${tarea.categoria}</span>` : ""
+    }
   </div>
   
   <input type="text" class="editor" value="${tarea.texto}" maxlength="100">
@@ -139,8 +142,6 @@ function mostrarTareas() {
     listaTareas.appendChild(elementoTarea);
   });
 }
-
-
 
 function mostrarEmptyState() {
   if (tareas.length === 0) {
@@ -280,12 +281,81 @@ const guardarCategoriaLocalStorage = (nombreCategoria) => {
 };
 
 const cargarCategoriasSelect = () => {
-  categorias.forEach(c => {
+  categorias.forEach((c) => {
     const opcion = document.createElement("option");
     opcion.value = c;
     opcion.textContent = opcion.value;
-    categoriaSelect.insertBefore(opcion, categoriaSelect.lastElementChild)
-  })
-}
+    categoriaSelect.insertBefore(opcion, categoriaSelect.lastElementChild);
+  });
+};
 
-cargarCategoriasSelect()
+cargarCategoriasSelect();
+
+// tareas dragueables
+let draggedItem = null;
+
+listaTareas.addEventListener("dragstart", (e) => {
+  if (e.target.classList.contains("tarea")) {
+    draggedItem = e.target;
+    e.target.style.opacity = "0.5";
+    e.target.classList.add("dragging");
+  }
+});
+
+listaTareas.addEventListener("dragend", (e) => {
+  if (e.target.classList.contains("tarea")) {
+    e.target.style.opacity = "1";
+    e.target.classList.remove("dragging");
+    draggedItem = null;
+  }
+});
+
+listaTareas.addEventListener("dragover", (e) => {
+  e.preventDefault();
+
+  const tareaDestino = e.target.closest(".tarea");
+
+  if (tareaDestino && tareaDestino !== draggedItem) {
+    const rect = tareaDestino.getBoundingClientRect();
+    const mitad = (rect.top = rect.height / 2);
+
+    if (e.clientY < mitad) {
+      listaTareas.insertBefore(draggedItem, tareaDestino);
+    } else {
+      listaTareas.insertBefore(draggedItem, tareaDestino.nextSibling);
+    }
+  }
+});
+
+listaTareas.addEventListener("drop", (e) => {
+  e.preventDefault();
+  const nuevoOrdenTareas = [];
+  listaTareas.querySelectorAll(".tarea").forEach((el) => {
+    const id = parseInt(el.dataset.id);
+    const tarea = tareas.find((t) => t.id === id);
+    if (tarea) {
+      nuevoOrdenTareas.push(tarea);
+    }
+  });
+  tareas = nuevoOrdenTareas;
+  guardarTareas();
+});
+
+// tema dark
+
+const themeToggle = document.getElementById("theme-toggle");
+html = document.documentElement;
+const currentTheme = localStorage.getItem("theme") || "light";
+
+html.setAttribute("data-theme", currentTheme);
+
+themeToggle.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+themeToggle.addEventListener("click", () => {
+  const currentTheme = html.getAttribute("data-theme");
+  const toggle = currentTheme === "dark" ? "light" : "dark";
+
+  html.setAttribute("data-theme", toggle);
+  localStorage.setItem("theme", toggle);
+  themeToggle.textContent = toggle === "dark" ? "☀️" : "🌙";
+});

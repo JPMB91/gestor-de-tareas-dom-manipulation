@@ -4,6 +4,26 @@
    box-sizing: border-box;
  }
 
+ :root {
+   --color-fondo: #f8f9fa;
+   --color-texto: #2c3e50;
+   --color-primario: #3498db;
+   --color-secundario: #e74c3c;
+   --color-acento: #f39c12;
+   --bg-color: #f8f9fa;
+   --text-color: #2c3e50;
+   --card-bg: #ffffff;
+ }
+
+ [data-theme="dark"] {
+   --bg-color: #1a1a2e;
+   --text-color: #f8f9fa;
+   --card-bg: #16213e;
+   --shadow: rgba(0, 0, 0, 0.5);
+   --color-fondo: #1a1a2e;
+   --color-texto: #f8f9fa;
+ }
+
  body {
    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -12,9 +32,9 @@
  }
 
  .contenedor {
-   max-width: 70%;
+   max-width: fit-content;
    margin: 0 auto;
-   background: white;
+   background-color: var(--card-bg);
    border-radius: 10px;
    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
    overflow: hidden;
@@ -52,7 +72,7 @@
 
  .formulario-agregar {
    padding: 20px;
-   background: #f8f9fa;
+   background-color: var(--card-bg);
    border-bottom: 1px solid #e9ecef;
  }
 
@@ -60,6 +80,7 @@
    display: flex;
    gap: 10px;
    margin-bottom: 15px;
+
  }
 
  input[type="text"] {
@@ -107,7 +128,7 @@
 
  .filtros {
    padding: 15px 20px;
-   background: #f8f9fa;
+   background-color: var(--card-bg);
    border-bottom: 1px solid #e9ecef;
    display: flex;
    gap: 10px;
@@ -151,7 +172,7 @@
    animation: slideIn 0.3s ease-out;
  }
 
- 
+
 
  @keyframes slideIn {
    from {
@@ -166,13 +187,19 @@
  }
 
  .tarea:hover {
-   background: #f8f9fa;
+   background-color: var(--bg-color);
+   color: var(--color-texto);
  }
 
  .tarea.completed {
    background: #d4edda;
    text-decoration: line-through;
    opacity: 0.7;
+ }
+
+ .dragging:hover {
+   color: var(--text-color);
+   background-color: var(--bg-color);
  }
 
  .checkbox {
@@ -184,23 +211,24 @@
  }
 
  .contenido-tarea {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+ }
 
-.texto-tarea {
-  font-size: 16px;
+ .texto-tarea {
+   font-size: 16px;
+   color: var(--text-color);
 
-}
+ }
 
-.categoria {
-  font-size: 11px;
-  color: #667eea;
-  font-weight: 600;
-  text-transform: uppercase;
-}
+ .categoria {
+   font-size: 11px;
+   color: #667eea;
+   font-weight: 600;
+   text-transform: uppercase;
+ }
 
  .acciones {
    display: flex;
@@ -267,11 +295,11 @@
  }
 
  .categoria {
-  font-size: 11px;
-  color: #667eea;
-  font-weight: 600;
-  text-transform: uppercase;
-}
+   font-size: 11px;
+   color: #667eea;
+   font-weight: 600;
+   text-transform: uppercase;
+ }
 
 
  .nueva-categoria-modal {
@@ -317,4 +345,9 @@
 
  #crear-categoria-input {
    width: 90%;
+ }
+
+ #theme-toggle{
+  background-color: transparent;
+  border-style: none;
  }
